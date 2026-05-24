@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Fono Quê? Fonoaudiologia de A a Z | Gabrielle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9f5ff 0%, #f3edfc 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #2e2e3a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      margin: 0;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -20%;
+      right: -10%;
+      width: 70%;
+      height: 70%;
+      background: radial-gradient(circle at 30% 40%, rgba(203, 166, 247, 0.15) 0%, transparent 60%);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: -15%;
+      left: -5%;
+      width: 60%;
+      height: 60%;
+      background: radial-gradient(circle at 70% 50%, rgba(186, 147, 227, 0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 750px;
+      background: #ffffff;
+      box-shadow: 0 25px 50px -12px rgba(123, 97, 157, 0.18);
+      border-radius: 2.8rem;
+      padding: 2.2rem 2rem;
+      position: relative;
+      z-index: 2;
+      border: 1px solid rgba(225, 210, 244, 0.6);
+      transition: all 0.3s ease;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 2.5rem;
+      letter-spacing: -0.5px;
+      color: #3b2b4f;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #5e4b72;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+      background: rgba(226, 212, 248, 0.35);
+      padding: 0.8rem 1.2rem;
+      border-radius: 1.5rem;
+      border-left: 4px solid #c3a0e9;
+    }
+
+    .btn {
+      background: #d0b7f2;
+      border: none;
+      padding: 1rem 2.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #2b1e3a;
+      background: linear-gradient(105deg, #dac3f5 0%, #c09aee 100%);
+      box-shadow: 0 8px 20px -8px rgba(155, 114, 206, 0.5);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.3px;
+    }
+
+    .btn:hover {
+      background: #c7a7f0;
+      box-shadow: 0 12px 24px -8px rgba(136, 92, 189, 0.55);
+      transform: scale(1.02);
+      color: #1f142b;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #c9aaed;
+      box-shadow: none;
+      color: #4a3a5a;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-outline:hover {
+      background: rgba(220, 200, 245, 0.4);
+      box-shadow: 0 6px 16px rgba(159, 125, 200, 0.3);
+    }
+
+    .profile-card {
+      background: #faf7ff;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      margin: 1.8rem 0 2rem;
+      box-shadow: 0 10px 25px -10px rgba(109, 76, 138, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1px solid #f0e4ff;
+    }
+
+    .profile-card p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #352d41;
+    }
+
+    .progress-container {
+      width: 100%;
+      height: 6px;
+      background: #e9defa;
+      border-radius: 20px;
+      margin: 1rem 0 1.8rem;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #c5a3f0, #b68ce4);
+      border-radius: 20px;
+      transition: width 0.35s ease;
+      box-shadow: 0 0 10px #d0b2f3;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      color: #3f3350;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    input, select, textarea {
+      background: #ffffff;
+      border: 1px solid #e2d2f5;
+      border-radius: 1.2rem;
+      padding: 0.9rem 1.2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background: #fefcff;
+      transition: 0.2s;
+      outline: none;
+      box-shadow: 0 2px 6px rgba(181, 150, 212, 0.08);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #c09aee;
+      box-shadow: 0 0 0 3px rgba(192, 154, 238, 0.25);
+    }
+
+    .radio-group, .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      margin-top: 0.3rem;
+    }
+
+    .radio-option, .check-option {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #f8f3ff;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      border: 1px solid #dcc9f5;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .radio-option input, .check-option input {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    #thankYouScreen {
+      text-align: center;
+      padding: 2rem 1rem;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .heart-icon {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 1.5rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .thankyou-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #3b2b4f;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .thankyou-message {
+      font-size: 1.15rem;
+      color: #5a4b6e;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .footer-note {
+      margin-top: 1.8rem;
+      font-size: 0.8rem;
+      color: #8a7b99;
+      text-align: center;
+    }
+
+    @media (max-width: 500px) {
+      .main-container {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container" id="appContainer">
+    <!-- Tela inicial -->
+    <div id="homeScreen">
+      <h1>Fono Quê?<br>Fonoaudiologia de A a Z</h1>
+      <div class="subtitle">
+        Projeto acadêmico desenvolvido para compreender o conhecimento da população sobre a Fonoaudiologia e suas áreas de atuação.
+      </div>
+      <button class="btn" id="startBtn">✨ Responder Questionário</button>
+    </div>
+
+    <!-- Tela do formulário -->
+    <div id="formScreen" class="hidden">
+      <div class="profile-card">
+        <p>👋 Olá! Meu nome é <strong>Gabrielle</strong> e sou estudante de Fonoaudiologia. Este questionário faz parte de um projeto acadêmico criado para compreender o quanto as pessoas conhecem sobre a atuação do fonoaudiólogo e a importância da comunicação na qualidade de vida.</p>
+        <p style="margin-top: 0.8rem;">💜 A participação é rápida, totalmente anônima e muito importante para esta pesquisa. Agradeço imensamente pela sua colaboração.</p>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+      </div>
+
+      <form id="fonoForm">
+        <div class="form-group">
+          <label>📝 Nome completo *</label>
+          <input type="text" id="nomeCompleto" placeholder="Seu nome completo" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label>🎂 Qual é a sua idade? …………..anos</label>
+          <input type="text" id="idade" placeholder="Ex: 25 anos">
+        </div>
+
+        <div class="form-group">
+          <label>📚 Qual a sua escolaridade?</label>
+          <select id="escolaridade">
+            <option value="">Selecione...</option>
+            <option>Fundamental</option>
+            <option>Médio Incompleto</option>
+            <option>Médio Completo</option>
+            <option>Superior Incompleto</option>
+            <option>Superior Completo</option>
+            <option>Pós-graduação</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>1. Você sabe o que faz um fonoaudiólogo?</label>
+          <div class="radio-group" id="q1">
+            <label class="radio-option"><input type="radio" name="q1" value="Sim"> Sim</label>
+            <label class="radio-option"><input type="radio" name="q1" value="Já ouvi falar, mas não sei bem o que faz"> Já ouvi falar</label>
+            <label class="radio-option"><input type="radio" name="q1" value="Não"> Não</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>2. Você ou alguém próximo já precisou de atendimento fonoaudiológico?</label>
+          <div class="radio-group" id="q2">
+            <label class="radio-option"><input type="radio" name="q2" value="Sim"> Sim</label>
+            <label class="radio-option"><input type="radio" name="q2" value="Não"> Não</label>
+            <label class="radio-option"><input type="radio" name="q2" value="Não sei dizer"> Não sei dizer</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>3. Quando você ouve a palavra "Fonoaudiólogo", qual a primeira coisa que vem à cabeça?</label>
+          <input type="text" id="q3" placeholder="Sua resposta...">
+        </div>
+
+        <div class="form-group">
+          <label>4. Em sua opinião, o fonoaudiólogo atende apenas crianças?</label>
+          <div class="radio-group" id="q4">
+            <label class="radio-option"><input type="radio" name="q4" value="Sim"> Sim</label>
+            <label class="radio-option"><input type="radio" name="q4" value="Não"> Não</label>
+            <label class="radio-option"><input type="radio" name="q4" value="Não tenho certeza"> Não tenho certeza</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>5. Se você ou alguém da sua família tivesse engasgos frequentes, você procuraria um fonoaudiólogo?</label>
+          <div class="radio-group" id="q5">
+            <label class="radio-option"><input type="radio" name="q5" value="Sim"> Sim</label>
+            <label class="radio-option"><input type="radio" name="q5" value="Não"> Não</label>
+            <label class="radio-option"><input type="radio" name="q5" value="Não tenho certeza"> Não tenho certeza</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>6. Se você ou alguém da sua família sentisse dificuldade de ouvir e considerasse a necessidade de usar aparelho auditivo, você procuraria um fonoaudiólogo?</label>
+          <div class="radio-group" id="q6">
+            <label class="radio-option"><input type="radio" name="q6" value="Sim"> Sim</label>
+            <label class="radio-option"><input type="radio" name="q6" value="Não"> Não</label>
+            <label class="radio-option"><input type="radio" name="q6" value="Não tenho certeza"> Não tenho certeza</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>7. Quais destas áreas você já sabia que o fonoaudiólogo pode tratar?</label>
+          <div class="checkbox-group" id="q7">
+            <label class="check-option"><input type="checkbox" value="Com dificuldades na voz, na fala e na linguagem"> Voz, fala e linguagem</label>
+            <label class="check-option"><input type="checkbox" value="Com problemas de audição e aparelhos auditivos"> Audição e aparelhos</label>
+            <label class="check-option"><input type="checkbox" value="Com cantores, palestrantes, programas de rádio e TV"> Cantores/palestrantes</label>
+            <label class="check-option"><input type="checkbox" value="Com alterações de equilíbrio"> Equilíbrio</label>
+            <label class="check-option"><input type="checkbox" value="Em hospitais, com pacientes com dificuldades de engolir (engasgos)"> Dificuldades de engolir</label>
+            <label class="check-option"><input type="checkbox" value="Em maternidades com teste da linguinha e teste da orelhinha"> Teste da linguinha/orelhinha</label>
+            <label class="check-option"><input type="checkbox" value="Com dificuldades de amamentação"> Amamentação</label>
+            <label class="check-option"><input type="checkbox" value="Nas escolas e nas dificuldades de leitura e escrita"> Leitura e escrita</label>
+            <label class="check-option"><input type="checkbox" value="Com trabalhadores expostos a riscos comunicacionais"> Riscos comunicacionais</label>
+            <label class="check-option"><input type="checkbox" value="Em casos neurológicos que afetem a comunicação"> Casos neurológicos</label>
+            <label class="check-option"><input type="checkbox" value="Em casos de pacientes em cuidados paliativos"> Cuidados paliativos</label>
+            <label class="check-option"><input type="checkbox" value="Pode utilizar-se da acupuntura para tratar seus pacientes"> Acupuntura</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>8. De 0 a 5, o quanto você acredita que a comunicação seja importante para nossa qualidade de vida?</label>
+          <div class="radio-group" id="q8">
+            <label class="radio-option"><input type="radio" name="q8" value="0"> 0</label>
+            <label class="radio-option"><input type="radio" name="q8" value="1"> 1</label>
+            <label class="radio-option"><input type="radio" name="q8" value="2"> 2</label>
+            <label class="radio-option"><input type="radio" name="q8" value="3"> 3</label>
+            <label class="radio-option"><input type="radio" name="q8" value="4"> 4</label>
+            <label class="radio-option"><input type="radio" name="q8" value="5"> 5</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>9. Como você avalia o nível de informação disponível para a população sobre o que o fonoaudiólogo faz?</label>
+          <div class="radio-group" id="q9">
+            <label class="radio-option"><input type="radio" name="q9" value="0"> 0</label>
+            <label class="radio-option"><input type="radio" name="q9" value="1"> 1</label>
+            <label class="radio-option"><input type="radio" name="q9" value="2"> 2</label>
+            <label class="radio-option"><input type="radio" name="q9" value="3"> 3</label>
+            <label class="radio-option"><input type="radio" name="q9" value="4"> 4</label>
+            <label class="radio-option"><input type="radio" name="q9" value="5"> 5</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>10. Qual área da Fonoaudiologia você gostaria de conhecer mais?</label>
+          <input type="text" id="q10" placeholder="Ex: linguagem, audição...">
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; justify-content: center; margin-top: 1rem;">
+          📱 Enviar respostas pelo WhatsApp
+        </button>
+      </form>
+    </div>
+
+    <!-- Tela de agradecimento -->
+    <div id="thankYouScreen" class="hidden">
+      <span class="heart-icon">💜</span>
+      <h2 class="thankyou-title">Muito obrigada!</h2>
+      <p class="thankyou-message">
+        Sua resposta foi enviada com sucesso e é muito importante para este projeto acadêmico.
+      </p>
+      <button class="btn btn-outline" id="newResponseBtn">📝 Enviar outra resposta</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const homeScreen = document.getElementById('homeScreen');
+      const formScreen = document.getElementById('formScreen');
+      const thankYouScreen = document.getElementById('thankYouScreen');
+      const startBtn = document.getElementById('startBtn');
+      const newResponseBtn = document.getElementById('newResponseBtn');
+      const fonoForm = document.getElementById('fonoForm');
+      const progressBar = document.getElementById('progressBar');
+
+      // Número do WhatsApp (código do Brasil 55 + DDD 45 + número 998059799)
+      const WHATSAPP_NUMBER = '5545998059799';
+
+      function updateProgress() {
+        if (!formScreen.classList.contains('hidden')) {
+          const inputs = document.querySelectorAll('#fonoForm input, #fonoForm select, #fonoForm textarea');
+          let filled = 0;
+          inputs.forEach(input => {
+            if (input.type === 'radio' || input.type === 'checkbox') return;
+            if (input.value.trim() !== '') filled++;
+          });
+          const radioGroups = ['q1','q2','q4','q5','q6','q8','q9'];
+          radioGroups.forEach(name => {
+            if (document.querySelector(`input[name="${name}"]:checked`)) filled++;
+          });
+          const total = 15;
+          let percent = Math.min(100, Math.round((filled / total) * 100));
+          progressBar.style.width = percent + '%';
+        }
+      }
+
+      document.addEventListener('input', updateProgress);
+      document.addEventListener('change', updateProgress);
+
+      startBtn.addEventListener('click', () => {
+        homeScreen.classList.add('hidden');
+        formScreen.classList.remove('hidden');
+        thankYouScreen.classList.add('hidden');
+        updateProgress();
+      });
+
+      newResponseBtn.addEventListener('click', () => {
+        fonoForm.reset();
+        formScreen.classList.remove('hidden');
+        thankYouScreen.classList.add('hidden');
+        homeScreen.classList.add('hidden');
+        progressBar.style.width = '0%';
+        window.scrollTo(0,0);
+      });
+
+      function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : 'Não respondido';
+      }
+
+      function construirMensagemWhatsApp() {
+        const nome = document.getElementById('nomeCompleto').value.trim();
+        const idade = document.getElementById('idade').value.trim();
+        const escolaridade = document.getElementById('escolaridade').value;
+        const q3 = document.getElementById('q3').value.trim();
+        const q7Checks = Array.from(document.querySelectorAll('#q7 input[type="checkbox"]:checked')).map(cb => cb.value);
+        const q10 = document.getElementById('q10').value.trim();
+
+        let mensagem = `💜 *NOVA RESPOSTA - QUESTIONÁRIO FONOAUDIOLOGIA* 💜\n\n`;
+        mensagem += `📝 *Nome completo:* ${nome || 'Não informado'}\n`;
+        mensagem += `🎂 *Idade:* ${idade || 'Não informado'}\n`;
+        mensagem += `📚 *Escolaridade:* ${escolaridade || 'Não informado'}\n\n`;
+        
+        mensagem += `*PERGUNTAS E RESPOSTAS*\n\n`;
+        mensagem += `1. Você sabe o que faz um fonoaudiólogo?\n`;
+        mensagem += `   ➜ ${getRadioValue('q1')}\n\n`;
+        
+        mensagem += `2. Você ou alguém próximo já precisou de atendimento fonoaudiológico?\n`;
+        mensagem += `   ➜ ${getRadioValue('q2')}\n\n`;
+        
+        mensagem += `3. Quando você ouve a palavra "Fonoaudiólogo", qual a primeira coisa que vem à cabeça?\n`;
+        mensagem += `   ➜ ${q3 || 'Não respondido'}\n\n`;
+        
+        mensagem += `4. Em sua opinião, o fonoaudiólogo atende apenas crianças?\n`;
+        mensagem += `   ➜ ${getRadioValue('q4')}\n\n`;
+        
+        mensagem += `5. Se você ou alguém da sua família tivesse engasgos frequentes, você procuraria um fonoaudiólogo?\n`;
+        mensagem += `   ➜ ${getRadioValue('q5')}\n\n`;
+        
+        mensagem += `6. Se você ou alguém da sua família sentisse dificuldade de ouvir e considerasse a necessidade de usar aparelho auditivo, você procuraria um fonoaudiólogo?\n`;
+        mensagem += `   ➜ ${getRadioValue('q6')}\n\n`;
+        
+        mensagem += `7. Quais destas áreas você já sabia que o fonoaudiólogo pode tratar?\n`;
+        if (q7Checks.length > 0) {
+          q7Checks.forEach((area, index) => {
+            mensagem += `   ${index + 1}. ${area}\n`;
+          });
+        } else {
+          mensagem += `   ➜ Nenhuma selecionada\n`;
+        }
+        mensagem += `\n`;
+        
+        mensagem += `8. De 0 a 5, o quanto você acredita que a comunicação seja importante para nossa qualidade de vida?\n`;
+        mensagem += `   ➜ ${getRadioValue('q8')}\n\n`;
+        
+        mensagem += `9. Como você avalia o nível de informação disponível para a população sobre o que o fonoaudiólogo faz?\n`;
+        mensagem += `   ➜ ${getRadioValue('q9')}\n\n`;
+        
+        mensagem += `10. Qual área da Fonoaudiologia você gostaria de conhecer mais?\n`;
+        mensagem += `    ➜ ${q10 || 'Não respondido'}\n\n`;
+        
+        mensagem += `✨ *Respondido em:* ${new Date().toLocaleString('pt-BR')}\n`;
+        mensagem += `💜 *Projeto acadêmico - Gabrielle - Fonoaudiologia*`;
+
+        return mensagem;
+      }
+
+      fonoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const nomeInput = document.getElementById('nomeCompleto');
+        if (!nomeInput.value.trim()) {
+          alert('Por favor, preencha o nome completo.');
+          nomeInput.focus();
+          return;
+        }
+
+        // Constrói a mensagem completa
+        const mensagem = construirMensagemWhatsApp();
+        
+        // Codifica a mensagem para URL
+        const mensagemCodificada = encodeURIComponent(mensagem);
+        
+        // Cria o link do WhatsApp
+        const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensagemCodificada}`;
+        
+        // Abre o WhatsApp em uma nova aba
+        window.open(whatsappLink, '_blank');
+
+        // Mostrar tela de agradecimento
+        formScreen.classList.add('hidden');
+        thankYouScreen.classList.remove('hidden');
+        homeScreen.classList.add('hidden');
+        window.scrollTo(0,0);
+      });
+
+    })();
+  </script>
+</body>
+</html>
